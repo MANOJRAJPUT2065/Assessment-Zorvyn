@@ -1,0 +1,32 @@
+spring:
+  datasource:
+    url: jdbc:h2:file:${APP_DATA_DIR:./data}/finance-db
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+server:
+  port: ${PORT:8080}
+  error:
+    include-message: always
+
+app:
+  auth:
+    header-name: Authorization
+
+logging:
+  level:
+    root: INFO
+    org.hibernate.SQL: WARN
+    org.springframework.web: INFO

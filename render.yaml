@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: zorvyn-finance
+    runtime: docker
+    plan: starter
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    autoDeployTrigger: commit
+    envVars:
+      - key: PORT
+        value: 10000
+      - key: APP_DATA_DIR
+        value: /app/data
+    disk:
+      name: finance-data
+      mountPath: /app/data
+      sizeGB: 1
